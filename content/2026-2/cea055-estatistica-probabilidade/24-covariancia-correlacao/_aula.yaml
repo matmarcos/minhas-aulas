@@ -1,48 +1,102 @@
 titulo: Aula 24 - Covariância e correlação
 data: ''
-resumo: Covariância entre duas variáveis aleatórias; coeficiente de correlação
+resumo: Esperança e variância da soma de duas variáveis aleatórias; covariância; coeficiente
+  de correlação; independência e correlação zero
 bloco: 3
 slides:
   titulo: Slides da aula 24
-  arquivo: Aula_24_Covariancia_Correlacao.pptx
-  arquivo_pdf: Aula_24_Covariancia_Correlacao.pdf
+  arquivo: Aula_24_Covariancia_Correlacao_SITE.pptx
+  arquivo_pdf: Aula_24_Covariancia_Correlacao_SITE.pdf
 referencias_bibliograficas:
 - livro: Bussab & Morettin, Estatística Básica, 9ª ed.
-  citacao: Cap. 8 – 8.4
+  citacao: Cap. 8 – 8.3, 8.4
 - livro: Montgomery & Runger, Applied Statistics and Probability for Engineers, 7ª
     ed.
-  citacao: Cap. 5 – 5.4
+  citacao: Cap. 5 – 5.4, 5.6
 - livro: Magalhães & Lima, Noções de Probabilidade e Estatística, 5ª ed.
   citacao: Cap. 5 – 5.2
+- livro: 'Morettin, Estatística Básica: Probabilidade e Inferência'
+  citacao: Cap. 3 – 3.4
 pre_aula:
+  leitura:
+    itens:
+    - 'Bussab & Morettin, Estatística Básica, 9ª ed. — Seções 8.3 (funções de variáveis aleatórias: esperança e variância da soma) e 8.4 (covariância entre duas variáveis aleatórias e coeficiente de correlação).'
+    - 'Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, 7ª ed. — Seções 5.4 (covariância e correlação) e 5.6 (funções lineares de variáveis aleatórias).'
+    nota: 'As duas referências cobrem o mesmo conteúdo — basta ler uma. A aula trata só de variáveis discretas, com a distribuição conjunta numa tabela de dupla entrada (Aula 23). No Montgomery, pule as partes com densidade conjunta e integrais (caso contínuo). Na aula, a covariância é calculada pela fórmula Cov(X, Y) = E(XY) − E(X)·E(Y), e o coeficiente de correlação é ρ = Cov(X, Y)/(σ_X·σ_Y). O coeficiente amostral r, calculado a partir de dados, fica para a Aula 25.'
   videos:
-  - titulo: 'Análise Exploratória de Dados: Correlação de Pearson e Spearman'
-    url: https://youtu.be/qqRUsY2Fu0A
+  - titulo: 'Medidas de dependências para variáveis aleatórias (James Sampaio)'
+    url: https://www.youtube.com/watch?v=1SQB788Ma_A
+  - titulo: 'Variância da soma e diferença de variáveis aleatórias (Khan Academy Brasil) — trata só de variáveis independentes'
+    url: https://www.youtube.com/watch?v=f5KfiVmp-Pc
+  tarefa:
+  - 'Uma doceria de São Bartolomeu, distrito de Ouro Preto, leva goiabada cascão para uma feira de fim de semana em Belo Horizonte. O estoque é pequeno: quando o sábado vende bem, sobra pouco para o domingo. Observam-se X = caixas vendidas no sábado (0, 1 ou 2) e Y = caixas vendidas no domingo (0, 1 ou 2). Pelo histórico, a distribuição conjunta de (X, Y) é:'
+  - 'Distribuição conjunta de (X, Y) — X = 0: P(X = 0, Y = 0) = 0,05; P(X = 0, Y = 1) = 0,10; P(X = 0, Y = 2) = 0,15 · X = 1: P(X = 1, Y = 0) = 0,10; P(X = 1, Y = 1) = 0,20; P(X = 1, Y = 2) = 0,10 · X = 2: P(X = 2, Y = 0) = 0,15; P(X = 2, Y = 1) = 0,10; P(X = 2, Y = 2) = 0,05'
+  - 'Seja T = X + Y o total de caixas vendidas no fim de semana.'
+  - '(a) Encontre as distribuições marginais de X e de Y (Aula 23) e calcule E(X), E(Y) e E(T).'
+  - '(b) Calcule E(XY), somando x·y·P(X = x, Y = y) em todas as casas da tabela, e a covariância Cov(X, Y). O sinal combina com a história do estoque?'
+  - '(c) Calcule Var(X) e Var(Y) e, pela fórmula Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y), a variância de T. O total do fim de semana varia mais ou menos do que Var(X) + Var(Y)? Por quê?'
+  - '(d) Calcule o coeficiente de correlação ρ(X, Y) e interprete o sinal e a força.'
+  - '(e) X e Y são independentes? Se fossem independentes, com as mesmas marginais, quanto valeriam Cov(X, Y) e Var(T)?'
+  - 'Tarefa opcional, sem entrega e sem nota — serve para você conferir se entendeu a leitura. Tente antes de abrir o gabarito.'
+  gabarito:
+  - titulo: '(a) Marginais e esperanças'
+    passos:
+    - - 'Marginal de X (soma das linhas)'
+      - 'P(X = 0) = 0,30; P(X = 1) = 0,40; P(X = 2) = 0,30.'
+    - - 'Marginal de Y (soma das colunas)'
+      - 'P(Y = 0) = 0,30; P(Y = 1) = 0,40; P(Y = 2) = 0,30.'
+    - - 'Esperanças'
+      - 'E(X) = 0 × 0,30 + 1 × 0,40 + 2 × 0,30 = 1,0; da mesma forma, E(Y) = 1,0.'
+    - - 'E(T)'
+      - 'E(T) = E(X) + E(Y) = 2,0. Essa propriedade vale sempre, com ou sem independência.'
+  - titulo: '(b) Covariância'
+    passos:
+    - - 'E(XY)'
+      - 'só as casas com x ≥ 1 e y ≥ 1 contribuem: 1·1·0,20 + 1·2·0,10 + 2·1·0,10 + 2·2·0,05 = 0,20 + 0,20 + 0,20 + 0,20 = 0,80.'
+    - - 'Conta'
+      - 'Cov(X, Y) = E(XY) − E(X)·E(Y) = 0,80 − 1,0 × 1,0 = −0,20.'
+    - - 'Interpretação'
+      - 'a covariância é negativa. Na tabela, as maiores probabilidades estão na diagonal que desce, (0, 2), (1, 1) e (2, 0): sábado bom tende a vir com domingo fraco, como a história do estoque sugere.'
+  - titulo: '(c) Variância da soma'
+    passos:
+    - - 'Variâncias'
+      - 'E(X²) = 0 × 0,30 + 1 × 0,40 + 4 × 0,30 = 1,6, então Var(X) = 1,6 − 1,0² = 0,60; da mesma forma, Var(Y) = 0,60.'
+    - - 'Conta'
+      - 'Var(T) = 0,60 + 0,60 + 2 × (−0,20) = 0,80.'
+    - - 'Comparação'
+      - 'Var(X) + Var(Y) = 1,20, maior do que Var(T) = 0,80. Como a covariância é negativa, um dia compensa o outro, e o total do fim de semana varia menos.'
+    - - 'Conferência pela distribuição de T'
+      - 'P(T = 0) = 0,05; P(T = 1) = 0,20; P(T = 2) = 0,50; P(T = 3) = 0,20; P(T = 4) = 0,05. Daí E(T²) = 0,20 + 2,00 + 1,80 + 0,80 = 4,8 e Var(T) = 4,8 − 2,0² = 0,80.'
+  - titulo: '(d) Correlação'
+    passos:
+    - - 'Desvios padrão'
+      - 'σ_X = σ_Y = √0,60 ≈ 0,775.'
+    - - 'Conta'
+      - 'ρ = −0,20/(0,775 × 0,775) = −0,20/0,60 ≈ −0,33.'
+    - - 'Interpretação'
+      - 'relação linear negativa e fraca a moderada: a probabilidade se concentra perto de uma reta decrescente, mas há bastante peso fora dela (por exemplo, P(X = 1, Y = 0) = 0,10).'
+  - titulo: '(e) Independência'
+    passos:
+    - - 'Par (0, 0)'
+      - 'P(X = 0, Y = 0) = 0,05, mas P(X = 0)·P(Y = 0) = 0,30 × 0,30 = 0,09. Como 0,05 ≠ 0,09, X e Y não são independentes.'
+    - - 'Se fossem independentes'
+      - 'Cov(X, Y) = 0 (independência implica covariância zero) e Var(T) = Var(X) + Var(Y) = 1,20.'
+    - - 'Erro comum'
+      - 'achar que a volta vale. Covariância zero não garante independência (Exemplo 5 da aula, chapas de Caeté).'
 exercicios_recomendados:
   itens:
   - livro: Bussab & Morettin, Estatística Básica, 9ª ed.
-    exercicios: 'Cap. 8: Problemas 11, 12, 13, 14, 15, 16 e 17'
-    recomendacao: 'Muito completa. O problema 16 é o único que parte de dados brutos
-      (nota e produtividade) em vez de uma distribuição pronta — bom para praticar
-      o cálculo do zero. Os problemas 13 e 17 ensinam uma lição importante: covariância
-      zero não garante independência.'
+    exercicios: 'Cap. 8: Problemas 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15 e 17'
+    recomendacao: 'Os Problemas 4 a 10 (Seção 8.3) treinam a esperança e a variância de X + Y e de XY: no 4 e no 9, a tabela é dada; no 6 (dois tetraedros), no 7 (tiras de papel) e no 8 (três bolas), você monta a conjunta antes. O 5 (b) pede Z = aX + bY, e o 10 mostra que E(XY) = E(X)E(Y) pode valer sem independência. Os Problemas 11, 13, 14, 15 e 17 (Seção 8.4) pedem covariância e correlação; o 13 e o 17 mostram que covariância zero não garante independência.'
   - livro: Magalhães & Lima, Noções de Probabilidade e Estatística, 5ª ed.
-    exercicios: 'Cap. 5 (5.3 Exercícios): 29 e 32'
-    recomendacao: Poucos exercícios dedicados especificamente ao cálculo de covariância
-      nesta lista — a maioria dos exercícios do capítulo já foi usada na Aula 23 (distribuição
-      conjunta). Use as outras referências para praticar mais.
-  - livro: Montgomery & Runger, Applied Statistics and Probability for Engineers,
-      7ª ed.
-    exercicios: 'Cap. 5: Exercícios 5.4.1, 5.4.2, 5.4.3, 5.4.5, 5.4.6, 5.5.3 e 5.5.6'
-    recomendacao: Referência mais completa. Os exercícios 5.4.x calculam covariância
-      e correlação de distribuições genéricas; os 5.5.x já são no contexto da distribuição
-      normal bivariada, com o parâmetro ρ dado diretamente.
+    exercicios: 'Cap. 5: Exercícios da Seção 5.3, n.º 14 (b, d), 15 (b), 16, 18 (c, d), 21, 22, 23, 25 (b), 27, 29, 31 e 32'
+    recomendacao: 'O 14, o 15 e o 18 continuam os exercícios da Aula 23: com a conjunta já montada, faltam os itens de esperança de funções de (X, Y), covariância e correlação. O 23 (combinação de binomiais independentes), o 25 (b) (2X − Y), o 31 (X + Y e X − Y) e o 32 (custo médio) usam as propriedades de esperança e variância de combinações lineares.'
+  - livro: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, 7ª ed.
+    exercicios: 'Cap. 5: 5.4.1, 5.4.2, 5.4.7, 5.4.10, 5.6.1 (a, b), 5.6.2 e 5.6.5'
+    recomendacao: 'O 5.4.1 (conjunta em tabela) e o 5.4.2 (conjunta dada pela fórmula c(x + y)) pedem covariância e correlação. O 5.4.7 é o caso de correlação zero sem independência, e o 5.4.10 mostra o que acontece com ρ quando se troca X por aX + b e Y por cY + d. O 5.6.1 (a, b) pede média e variância de 3X + 2Y; o 5.6.2 troca centímetros por milímetros; o 5.6.5 soma dez tempos independentes. Pule os itens com distribuição normal e com variáveis contínuas.'
   - livro: 'Morettin, Estatística Básica: Probabilidade e Inferência'
-    exercicios: ''
-    recomendacao: Este livro não é referência bibliográfica desta aula específica
-      no nosso plano de curso — ele trata de distribuições conjuntas (Aula 23), mas
-      não desenvolve covariância e correlação como tópico próprio. Use as outras três
-      referências.
+    exercicios: 'Cap. 3: Exercícios propostos, n.º 14, 15, 16, 18, 19, 20 (a, b, c), 21 (c, d), 22, 23 (a, b), 24 e 25'
+    recomendacao: 'O 14 (Z = 2X + Y) e o 20 (b) (Var(3X + 2Y)) usam as propriedades de combinações lineares. O 21 (c, d) continua o exercício da Aula 23 (duas bolas sem reposição). Os demais pedem covariância e correlação de distribuições conjuntas. Ficam de fora o 17 (dados de amostra, Aula 25), o 20 (d) e o 23 (c) (esperança e variância condicionais).'
   arquivo: Tabela_Referencias_Aula24.pdf
 lista_ia:
   lista_arquivo: Lista_Aula24_Original.pdf
