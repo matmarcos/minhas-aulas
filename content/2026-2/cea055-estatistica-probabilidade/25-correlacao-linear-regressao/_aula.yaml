@@ -75,17 +75,17 @@ pre_aula:
 exercicios_recomendados:
   itens:
   - livro: Bussab & Morettin, Estatística Básica, 9ª ed.
-    exercicios: 'Cap. 16: Problemas 1, 2, 3 e 4'
-    recomendacao: 'Boa referência para começar: os problemas 1 e 4 usam o mesmo conjunto de dados de um exemplo já visto no capítulo anterior. O problema 2 pede para você também fazer o gráfico da reta ajustada — não pule essa parte, ajuda a visualizar se o modelo faz sentido.'
+    exercicios: 'Cap. 4: Problemas 10, 11 e 13; Cap. 8: Problema 16; Cap. 16: Problemas 1 (a, b), 2, 3 e 4; Problemas Suplementares 18 e 19 (a)'
+    recomendacao: 'O 10 pede para esboçar o diagrama de dispersão e avaliar o sinal e a força da correlação sem fazer conta. O 11, o 13 e o 16 do Cap. 8 calculam r a partir de dados; no 11 (d), veja o que um ponto discrepante faz com r. No Cap. 16, o 1 e o 4 usam os dados do Exemplo 15.1 (acuidade visual); o 2 pede o gráfico da reta ajustada e a interpretação dos coeficientes (o livro escreve a parte previsível como E(y | x): é a média de y para cada x, como na aula); o 3 (d) pergunta a que temperatura a potência média seria nula. O 18 é o mais completo (gráfico, reta, posição do ponto (x̄, ȳ) e previsão), e o 19 (a) é uma previsão dentro da faixa observada (leia também o (b), que discute a previsão fora dela).'
   - livro: Magalhães & Lima, Noções de Probabilidade e Estatística, 5ª ed.
-    exercicios: 'Cap. 9 (9.6 Exercícios): 3'
-    recomendacao: Só encontramos um exercício claramente de regressão linear nesta lista (o restante do capítulo trata de comparação de amostras e ANOVA, fora do escopo desta aula). Use as outras referências para praticar mais.
-  - livro: Montgomery & Runger, Applied Statistics and Probability for Engineers, 7ª ed.
-    exercicios: 'Cap. 11: Exercícios 11.2.1, 11.2.2, 11.8.1, 11.8.2 e 11.8.3'
-    recomendacao: Referência mais completa. Os exercícios 11.2.x tratam do ajuste do modelo (mínimos quadrados); os 11.8.x são especificamente sobre o coeficiente de correlação ρ — teste de hipótese e intervalo de confiança para ele.
+    exercicios: 'Cap. 9: Exercícios da Seção 9.5, n.º 1, 2 e 3 (a, b, sem o teste); Seção 9.6, n.º 23, 26 e 27'
+    recomendacao: 'O 1 só pede a interpretação de α̂ e β̂ numa reta já ajustada; o 2 pede a reta e o diagrama de dispersão; o 3 junta diagrama, correlação e reta (no 3 (b), pule o teste). Na Seção 9.6, o 23 usa a correlação e a reta para decidir se o modelo linear é razoável; o 26 dá só as somas (Σx, Σy, Σx², Σxy, sem Σy²): dá para ajustar a reta, mas não para calcular r; o 27 (peso estimado × peso real) é aberto: use o diagrama, r e a reta.'
+  - livro: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, 7ª ed.
+    exercicios: 'Cap. 11: 11.2.1 (a, b), 11.2.4, 11.2.6 (a, b, c), 11.2.8 (a, b, c, d), 11.2.10 e 11.8.3 (a)'
+    recomendacao: Pule em todos a estimativa de σ². O 11.2.1 dá as somas prontas; o 11.2.4 e o 11.2.6 começam pelo diagrama de dispersão e perguntam se o modelo linear parece razoável; o 11.2.8 (c, d) treina a leitura de β̂ como variação da média; o 11.2.10 pede para mostrar que a reta passa por (x̄, ȳ). O 11.8.3 (a) só pede r; os outros itens do 11.8 (teste e intervalo de confiança para ρ) não fazem parte da disciplina.
   - livro: 'Morettin, Estatística Básica: Probabilidade e Inferência'
-    exercicios: ''
-    recomendacao: Este livro não é referência bibliográfica desta aula no nosso plano de curso — ele não desenvolve regressão linear como tópico. Use as outras três referências.
+    exercicios: 'Cap. 3: Exercício proposto 17'
+    recomendacao: Coeficiente de correlação a partir dos dados de 10 veículos (irregularidades nos itens de segurança e nos documentos). O livro chama o coeficiente de ρ; aqui ele é o r amostral da aula. O Morettin não trata de regressão linear.
   arquivo: Tabela_Referencias_Aula25.pdf
 lista_ia:
   lista_arquivo: Lista_Aula25_Original.pdf
