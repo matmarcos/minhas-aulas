@@ -17,23 +17,70 @@
 
 <h1>Aula 26 - Avaliação do modelo de regressão linear e aplicações</h1>
 <p class="meta"></p>
-<p class="subtitle">Análise de resíduos; coeficiente de determinação (R²); exercícios de aplicação do método dos mínimos quadrados</p>
+<p class="subtitle">Resíduos e gráfico de resíduos; decomposição da variação total (SQTot = SQReg + SQRes); coeficiente de determinação R² e sua relação com r; R² alto não basta; intervalo observado de x: interpolação e extrapolação; regressão não prova causa</p>
 
 
 <section class="aula-secao">
   <h2>Pré-aula</h2>
   
+  <h3>Leitura recomendada</h3>
+  <ul class="bib-list">
+    <li>Bussab & Morettin, Estatística Básica, 9ª ed. — Seção 16.3 (avaliação do modelo, até 16.3.3: resíduos, decomposição da soma de quadrados e R²) e Seção 16.5 (análise de resíduos).</li><li>Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, 7ª ed. — Seção 11.1 (só o trecho "Abusos da Regressão") e Seção 11.7 (adequação do modelo de regressão: análise residual e coeficiente de determinação R²).</li>
+  </ul>
+  <p class="nota-leitura">As duas referências cobrem o mesmo conteúdo — basta ler uma. As somas de quadrados têm nomes diferentes nos livros: na aula (e no Bussab) são SQTot, SQReg e SQRes; no Montgomery, SQT, SQR e SQE (atenção: o SQR do Montgomery é o da regressão). Pule a tabela ANOVA, o teste F, a estimativa de σ², os resíduos padronizados e o gráfico de probabilidade normal dos resíduos: não fazem parte da disciplina.</p>
+  
   
   <h3>Vídeo recomendado</h3>
   <ul class="material-list">
     
-    <li><a href="https://www.youtube.com/watch?v=xRIc81AeLOg" target="_blank" rel="noopener">Regressão Linear Simples (mesmo vídeo da Aula 25)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=6y-wR9aa-f4" target="_blank" rel="noopener">Modelos de regressão - Regressão linear simples - Diagnósticos dos resíduos (Edson Zangiacomi Martinez) — de uma disciplina de Bioestatística; pode ir além da aula, por exemplo com o gráfico de probabilidade normal</a></li>
     
-    <li><a href="https://www.youtube.com/watch?v=wDJjmH3JFqc" target="_blank" rel="noopener">Coeficiente de determinação R² (machine learning)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=SeIp6hHNFg0" target="_blank" rel="noopener">Qualidade do ajuste da reta de regressão (André Brochi)</a></li>
     
   </ul>
   
   
+  <h3>Tarefa</h3>
+  <ul class="bib-list">
+    <li>A secretaria de turismo de Tiradentes registrou, em 5 meses, o número de eventos culturais na cidade (x) e o número de visitantes (y, em milhares). A reta de mínimos quadrados ajustada a esses dados é ŷ = 20 + 2x.</li><li>Dados — mês 1: x = 0, y = 22 · mês 2: x = 1, y = 20 · mês 3: x = 3, y = 24 · mês 4: x = 4, y = 30 · mês 5: x = 7, y = 34</li><li>(a) Calcule, para cada mês, o valor previsto ŷ e o resíduo ê = y − ŷ. Quanto dá a soma dos resíduos?</li><li>(b) Faça o gráfico de resíduos (ê contra x). Os resíduos mostram alguma tendência ou padrão (curva, funil, ponto muito afastado)? Se mostrassem, o que isso indicaria sobre a reta?</li><li>(c) Calcule SQTot = Σ(y − ȳ)², SQRes = Σê² e SQReg = Σ(ŷ − ȳ)². Confira que SQTot = SQReg + SQRes.</li><li>(d) Calcule R² = SQReg/SQTot e interprete no contexto do turismo.</li><li>(e) O valor de r para esses dados é 0,939. Confira que R² = r².</li><li>(f) Use a reta para prever o número de visitantes num mês com 5 eventos e num mês com 30 eventos. As duas previsões merecem a mesma confiança?</li><li>Tarefa opcional, sem entrega e sem nota — serve para você conferir se entendeu a leitura. Tente antes de abrir o gabarito.</li>
+  </ul>
+  
+  
+  <details class="gabarito-preaula">
+    <summary>Ver gabarito comentado (tente antes de abrir)</summary>
+    
+    <h4>(a) Valores previstos e resíduos</h4>
+    <ul class="gabarito-passos">
+      <li><strong>Previsões:</strong> ŷ = 20 + 2x dá 20, 22, 26, 28 e 34.</li><li><strong>Resíduos:</strong> ê = y − ŷ = 2, −2, −2, 2 e 0.</li><li><strong>Soma:</strong> 2 − 2 − 2 + 2 + 0 = 0 — isso sempre acontece na reta de mínimos quadrados, não é sinal de bom ajuste.</li>
+    </ul>
+    
+    <h4>(b) Gráfico de resíduos</h4>
+    <ul class="gabarito-passos">
+      <li><strong>Leitura do gráfico:</strong> pontos (0; 2), (1; −2), (3; −2), (4; 2), (7; 0): acima e abaixo de zero, sem curva clara nem funil. Com só 5 meses, nada indica que a reta seja inadequada.</li><li><strong>Se houvesse padrão:</strong> por exemplo, uma curva em U, com o erro crescendo a partir do meio: seria um erro sistemático, e não aleatório — sinal de que a reta não modela bem os dados, mesmo com R² alto.</li>
+    </ul>
+    
+    <h4>(c) Somas de quadrados</h4>
+    <ul class="gabarito-passos">
+      <li><strong>Média e desvios:</strong> ȳ = 130/5 = 26; desvios y − ȳ: −4, −6, −2, 4, 8.</li><li><strong>SQTot:</strong> 16 + 36 + 4 + 16 + 64 = 136 (soma dos quadrados total).</li><li><strong>SQRes:</strong> 4 + 4 + 4 + 4 + 0 = 16 (soma dos quadrados dos resíduos).</li><li><strong>SQReg:</strong> ŷ − ȳ: −6, −4, 0, 2, 8 → 36 + 16 + 0 + 4 + 64 = 120 (soma dos quadrados da regressão).</li><li><strong>Conferência:</strong> 120 + 16 = 136 = SQTot.</li><li><strong>Atenção:</strong> a igualdade vale para as somas, não mês a mês. No mês 1: desvio −4 = parte da reta −6 + resíduo 2, mas (−4)² = 16 ≠ 36 + 4 = 40.</li>
+    </ul>
+    
+    <h4>(d) Coeficiente de determinação</h4>
+    <ul class="gabarito-passos">
+      <li><strong>Conta:</strong> R² = 120/136 = 0,882.</li><li><strong>Interpretação:</strong> o número de eventos explica cerca de 88% da variação do número de visitantes entre os meses; os outros 12% vêm de outros fatores (clima, feriados, férias…).</li><li><strong>Erro comum:</strong> dizer que "88% dos pontos estão sobre a reta". R² fala da variação explicada, não da quantidade de pontos.</li>
+    </ul>
+    
+    <h4>(e) R² = r²</h4>
+    <ul class="gabarito-passos">
+      <li><strong>Conferência:</strong> r² = 0,939² = 0,882 = R². (r = S_xy/√(S_xx · S_yy) = 60/√(30 × 136).)</li>
+    </ul>
+    
+    <h4>(f) Interpolação × extrapolação</h4>
+    <ul class="gabarito-passos">
+      <li><strong>5 eventos:</strong> ŷ = 20 + 2 × 5 = 30 mil visitantes. O valor 5 está dentro do intervalo observado de x (0 a 7 eventos): é interpolação, e a previsão é confiável.</li><li><strong>30 eventos:</strong> ŷ = 20 + 2 × 30 = 80 mil visitantes. O valor 30 está muito fora do intervalo observado: é extrapolação. A cidade tem limite de hospedagem, e nada nos dados garante que a relação continue linear.</li><li><strong>Lembrete:</strong> mesmo com R² alto, a reta mostra associação, não que os eventos causem as visitas (Aula 25).</li>
+    </ul>
+    
+    <p class="nota-gabarito">Gabarito elaborado com auxílio de IA (Claude). Se algo não fizer sentido, pergunte em sala.</p>
+  </details>
   
   <label class="preaula-check">
     <input type="checkbox" data-preaula-checkbox data-aula-id="2026-2/cea055-estatistica-probabilidade/26-avaliacao-modelo-regressao">
@@ -50,14 +97,14 @@
 <section class="aula-secao">
   <h2>Slides do professor</h2>
   
-  <iframe class="slides-embed" loading="lazy" src="../../../2026-2/cea055-estatistica-probabilidade/26-avaliacao-modelo-regressao/arquivos/Aula_26_Avaliacao_Modelo_Regressao.pdf" title="Slides da aula 26"></iframe>
+  <iframe class="slides-embed" loading="lazy" src="../../../2026-2/cea055-estatistica-probabilidade/26-avaliacao-modelo-regressao/arquivos/Aula_26_Avaliacao_Modelo_Regressao_SITE.pdf" title="Slides da aula 26"></iframe>
   
   <ul class="material-list">
     
-    <li><a href="../../../2026-2/cea055-estatistica-probabilidade/26-avaliacao-modelo-regressao/arquivos/Aula_26_Avaliacao_Modelo_Regressao.pdf" target="_blank" rel="noopener">Abrir slides em tela cheia (PDF)</a></li>
+    <li><a href="../../../2026-2/cea055-estatistica-probabilidade/26-avaliacao-modelo-regressao/arquivos/Aula_26_Avaliacao_Modelo_Regressao_SITE.pdf" target="_blank" rel="noopener">Abrir slides em tela cheia (PDF)</a></li>
     
     
-    <li><a href="../../../2026-2/cea055-estatistica-probabilidade/26-avaliacao-modelo-regressao/arquivos/Aula_26_Avaliacao_Modelo_Regressao.pptx">Baixar slides originais (PowerPoint)</a></li>
+    <li><a href="../../../2026-2/cea055-estatistica-probabilidade/26-avaliacao-modelo-regressao/arquivos/Aula_26_Avaliacao_Modelo_Regressao_SITE.pptx">Baixar slides originais (PowerPoint)</a></li>
     
   </ul>
 </section>
@@ -68,13 +115,11 @@
   <h2>Referências bibliográficas</h2>
   <ul class="bib-list">
     
-    <li><strong>Bussab & Morettin, Estatística Básica, 9ª ed.</strong> — Cap. 16 – 16.3 a 16.5</li>
+    <li><strong>Bussab & Morettin, Estatística Básica, 9ª ed.</strong> — Cap. 16 – 16.3 (até 16.3.3) e 16.5</li>
     
-    <li><strong>Montgomery & Runger, Applied Statistics and Probability for Engineers, 7ª ed.</strong> — Cap. 11 – 11.7</li>
+    <li><strong>Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, 7ª ed.</strong> — Cap. 11 – 11.1 ("Abusos da Regressão"), 11.2, 11.7 e 11.8</li>
     
-    <li><strong>Magalhães & Lima, Noções de Probabilidade e Estatística, 5ª ed.</strong> — Cap. 9 – 9.5 (exercícios)</li>
-    
-    <li><strong>Morettin, Estatística Básica: Probabilidade e Inferência</strong> — — (não abordado nesta obra)</li>
+    <li><strong>Magalhães & Lima, Noções de Probabilidade e Estatística, 5ª ed.</strong> — Cap. 9 – 9.5</li>
     
   </ul>
 </section>
@@ -89,26 +134,14 @@
       
       <li>
         <strong>Bussab & Morettin, Estatística Básica, 9ª ed.</strong>
-         — Cap. 16: Problemas 5, 6, 7, 8 e 9
-        <br>Os problemas 7, 8 e 9 reaproveitam os dados dos problemas 2, 3 e 4 da Aula 25 — você já tem a reta ajustada, agora constrói a tabela ANOVA e avalia o modelo. O problema 6 é completo do zero (dados novos).
+         — Cap. 16: Problemas 1 (c), 5 (c), 14 e 15; Problema Suplementar 19 (b, c)
+        <br>O 1 (c) pede os resíduos da reta da acuidade visual (dados do Exemplo 15.1, reta do 1 (a), feita na Aula 25) e pergunta se algum é exagerado. O 5 pede uma tabela ANOVA, que não faz parte da disciplina: faça só o (c), o R² e sua interpretação, calculando SQTot e SQReg com as fórmulas da aula. O 14 mostra gráficos de resíduos prontos para dizer que padrão cada um tem (curva, funil, ponto atípico). O 15 dá os resíduos já calculados: no (a), faça o gráfico contra x; o gráfico contra a ordem de coleta não foi visto em aula, mas se lê do mesmo jeito (procure tendência). O 19 (b, c) é uma extrapolação: a renda de 1.000 está muito fora do intervalo observado de x (o 19 (a), uma interpolação, foi indicado na Aula 25).
       </li>
       
       <li>
-        <strong>Magalhães & Lima, Noções de Probabilidade e Estatística, 5ª ed.</strong>
-        
-        <br>O único exercício de regressão que encontramos neste livro (usado na Aula 25) não traz uma parte de avaliação do modelo (ANOVA, R2 ou análise de resíduos). Use as outras referências para esta aula.
-      </li>
-      
-      <li>
-        <strong>Montgomery & Runger, Applied Statistics and Probability for Engineers, 7ª ed.</strong>
-         — Cap. 11: Exercícios 11.7.3, 11.7.4, 11.7.5 e 11.7.6
-        <br>Referência mais completa para esta aula. Os exercícios 11.7.4 a 11.7.6 reaproveitam dados de exercícios da Aula 25 (11.2.2, 11.2.4 e 11.2.6) — pedem para você fazer o gráfico de resíduos e o gráfico de probabilidade normal para verificar as suposições do modelo.
-      </li>
-      
-      <li>
-        <strong>Morettin, Estatística Básica: Probabilidade e Inferência</strong>
-        
-        <br>Este livro não é referência bibliográfica desta aula no nosso plano de curso — ele não desenvolve regressão linear como tópico. Use as outras referências.
+        <strong>Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, 7ª ed.</strong>
+         — Cap. 11: 11.2.1 (c, d), 11.2.6 (d), 11.2.8 (e), 11.7.3, 11.7.4 (a, c, d), 11.7.5 (a, b) e 11.7.6 (a, c)
+        <br>O livro chama as somas de quadrados de SQT, SQR e SQE; na aula são SQTot, SQReg e SQRes (atenção: o SQR do livro é a da regressão). O 11.2.1 (c, d), o 11.2.6 (d) e o 11.2.8 (e) pedem um valor ajustado e o resíduo de um ponto, e o 11.2.1 (d) pergunta se a reta superestimou ou subestimou. O 11.7.3 calcula R² a partir das somas do 11.2.3. Nos 11.7.4 a 11.7.6, faça os resíduos, os gráficos de resíduos (contra x e contra ŷ: leia os dois do mesmo jeito) e a proporção da variação explicada (R²). Pule o gráfico de probabilidade normal (itens 11.7.4 (b), 11.7.5 (c) e 11.7.6 (b)) e a estimativa de σ², que não fazem parte da disciplina.
       </li>
       
     </ul>
